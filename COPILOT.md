@@ -59,3 +59,11 @@ and release impact to support Codex handoff.
 
 Primary Copilot guidance lives in `.github/copilot-instructions.md`.
 Shared repo boundaries live in `AGENTS.md`.
+
+## Practical Guardrails
+
+- Follow the shared source, validation, and PR rules in `AGENTS.md`.
+- Run `npm run check` before committing; never commit a failing state.
+- Keep assistance — and any resulting commits — scoped to targeted edits,
+  suggestions, and local cleanup.
+- Defer release, architecture, and governance decisions to the owning guide.

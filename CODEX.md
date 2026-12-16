@@ -19,7 +19,7 @@ refactors when they are required for correctness or maintainability.
 Codex is now also responsible for executing git operations — commit, push,
 tag — for work Claude Code has validated and handed off in this repo, in
 addition to Codex's own documentation, release, and hygiene commits, since
-Claude Code has zero git access companywide as of 2026-08-13.
+Claude Code has read-only git access companywide as of 2026-12-12 (none from 2026-08-13).
 
 Codex should not compete with Claude Code for ownership. When both agents are in
 the loop, Codex acts as the release/control layer:
@@ -132,7 +132,10 @@ release:
    changelog content — `--notes` inline freeform text is never used, even for
    a short release. The GitHub Release title must match the changelog
    release title exactly.
-7. `npm publish` is **not** run by Codex — that stays with Bradley Potts.
+7. `npm publish` is **not** run by Codex — that stays with Bradley Potts, who
+   runs the manual `Publish to npm` workflow
+   (`.github/workflows/publish.yml`) from the Actions tab once the tag is
+   pushed.
 
 ## Pull Request Creation
 
@@ -167,3 +170,32 @@ When guidance conflicts, resolve in this order:
 3. `AGENTS.md` - shared agent boundaries
 4. This file (`CODEX.md`) - Codex operational procedures
 5. `ROADMAP.md` / `TODO.md` - planning context (may be stale)
+
+## Entry Point
+
+At the start of any Codex session:
+
+1. Read `CLAUDE.md` for development authority and project rules.
+2. Read this file for Codex-specific procedures.
+3. Check `CHANGELOG.md [Unreleased]` (where present) for pending changes.
+
+## Operating Principles
+
+1. Read `AGENTS.md` before taking any action.
+2. Keep changes scoped, conservative, and aligned with existing repository
+   patterns.
+3. Run `npm run check` before every commit; never commit a failing state.
+4. Never hand-edit generated outputs; regenerate them from source.
+5. Keep standard-owned files and sections in line with the HQ
+   `REPO_STANDARD.md` rather than diverging locally.
+
+## Git Boundaries
+
+Codex may inspect git status and diffs freely. Codex must not reset, discard,
+or overwrite changes it did not make. Existing local edits are assumed to
+belong to Bradley Potts, Claude Code, or another active process.
+
+Codex validates changes, then stages, commits, and pushes them directly to
+`main`. Codex creates tags and GitHub Releases only when Bradley Potts says to
+get this repo ready for release; package publishing stays with Bradley Potts.
+Pull requests require Bradley's explicit exception.

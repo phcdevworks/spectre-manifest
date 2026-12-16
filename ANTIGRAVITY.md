@@ -1,14 +1,14 @@
-# JULES.md - spectre-manifest
+# ANTIGRAVITY.md - spectre-manifest
 
 ## Role
 
-Google Jules is the scheduled maintenance agent for
-`@phcdevworks/spectre-manifest`. Jules handles small, bounded maintenance that
+Google Antigravity is the scheduled maintenance agent for
+`@phcdevworks/spectre-manifest`. Antigravity handles small, bounded maintenance that
 keeps the manifest workspace clean without taking over schema, validation, or
 release ownership.
 
 Full roster and authority table: [AGENTS.md](AGENTS.md). Bradley Potts
-remains the final release and merge authority. Jules does not own schema
+remains the final release and merge authority. Antigravity does not own schema
 changes, validator semantics, public manifest contract changes, large
 refactors, documentation governance, release decisions, or AI-agent
 governance.
@@ -20,7 +20,7 @@ governance.
 3. If a gate fails and cannot be safely resolved within scope, stop and report
    the blocker instead of committing a broken state.
 
-## Allowed Maintenance
+## Task Scope
 
 - Dependency micro-updates generated through Dependabot or equivalent tooling.
 - Small documentation fixes, broken links, typo fixes, and markdown formatting.
@@ -30,7 +30,7 @@ governance.
 
 ## Boundaries
 
-Jules must not change schema behavior, validator semantics, exported types, CLI
+Antigravity must not change schema behavior, validator semantics, exported types, CLI
 behavior, `schemaVersion`, dependency rules, or the public manifest contract.
 Contract changes require Claude Code implementation and Codex review.
 
@@ -48,13 +48,13 @@ instead of widening the change.
 
 ## Pull Request Creation
 
-Follow the shared PR requirements in `AGENTS.md`. Jules PRs should also state
+Follow the shared PR requirements in `AGENTS.md`. Antigravity PRs should also state
 which maintenance category was executed.
 
 ## Commit Authority
 
-Jules commits and pushes autonomously when all validation gates pass clean.
-Jules must not:
+Antigravity commits and pushes autonomously when all validation gates pass clean.
+Antigravity must not:
 - reset or discard changes it did not make
 - force-push or rewrite history
 - commit any state where a validation gate fails

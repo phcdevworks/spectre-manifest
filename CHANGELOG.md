@@ -4,6 +4,35 @@ All notable changes to this project will be documented here. The format follows 
 
 ## [Unreleased]
 
+### Added
+
+- A manual `Publish to npm` GitHub Actions workflow publishes a tagged release
+  through npm Trusted Publishing (OIDC), so no npm token is stored. It refuses
+  to publish a version without a `v<version>` tag or one already on npm.
+  Trusted Publishing must be configured for this package on npmjs.com before
+  the first run.
+
+### Changed
+
+- Brought the repo to the companywide repo standard (`REPO_STANDARD.md` in both
+  HQ roots, 2026-12-15): standard `.editorconfig`, `.gitattributes`, and
+  `.claude/settings.json`, Dependabot config, and issue templates; every agent
+  guide carries the required sections; guides name Claude Code without a model
+  ID. Added `.codex/README.md`. Retired issue templates `docs_request.md`; their
+  standard replacements cover them.
+- Google Antigravity replaces Google Jules as the bounded automated-maintenance
+  agent (Bradley Potts, 2026-12-15), with the same scope and commit authority:
+  `JULES.md` is now `ANTIGRAVITY.md`, and every agent guide names Antigravity.
+- Claude Code now has read-only git access here, as companywide (Bradley
+  Potts, 2026-12-12): it may read status, diffs, and history, and every
+  mutating git command stays denied in the agent guides and
+  `.claude/settings.json`. Codex still executes all commits and pushes.
+- CI now verifies on current Node 22 and Node 24 only; the Node 22.13.0 and
+  Node 26 jobs were dropped. Supported runtimes (`^22.13.0 || >=24.0.0`) are
+  unchanged.
+- Tooling: pnpm 12.29.0, `@types/node` ^26.6.12, and `fast-uri` 3.1.9 in the
+  lockfile. No runtime dependency ranges changed.
+
 ## [2.0.0] - 2026-10-12
 
 **Release Title:** Manifest Registry and Workflow Alignment

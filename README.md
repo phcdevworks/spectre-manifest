@@ -89,7 +89,7 @@ Spectre packages, and an app is not registered in the manifest.
 | Claude Code | [CLAUDE.md](CLAUDE.md) |
 | Codex | [CODEX.md](CODEX.md) |
 | Copilot | [COPILOT.md](COPILOT.md) |
-| Jules | [JULES.md](JULES.md) |
+| Antigravity | [ANTIGRAVITY.md](ANTIGRAVITY.md) |
 | Grok  | [GROK.md](GROK.md)   |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 | Todo | [TODO.md](TODO.md) |
@@ -258,7 +258,7 @@ Useful scripts:
 - `pnpm test:package` builds and packs the package, installs the tarball into a temporary consumer, and checks public imports, declarations, bundled data, and all three installed CLIs.
 - `pnpm verify` runs the standard workspace verification flow, including README version parity and `test:package`.
 
-Development uses the pinned pnpm 12.11.2 version and Node 26 type definitions
+Development uses the pinned pnpm 12.29.0 version and Node 26 type definitions
 across the workspace. Supported runtime versions are unchanged.
 CI runs on current Node 22 and Node 24. The Node 24 job also runs `pnpm audit --audit-level high` to catch known
 high and critical dependency advisories; this check requires registry access.
@@ -267,7 +267,7 @@ install scripts, and removes its temporary consumer on completion or failure.
 
 AI-agent coordination starts in [AGENTS.md](./AGENTS.md), with companion
 guidance in [CLAUDE.md](./CLAUDE.md), [CODEX.md](./CODEX.md),
-[COPILOT.md](./COPILOT.md), [JULES.md](./JULES.md), [GROK.md](./GROK.md), and
+[COPILOT.md](./COPILOT.md), [ANTIGRAVITY.md](./ANTIGRAVITY.md), [GROK.md](./GROK.md), and
 [.github/copilot-instructions.md](./.github/copilot-instructions.md).
 
 ### Troubleshooting
@@ -281,13 +281,13 @@ guidance in [CLAUDE.md](./CLAUDE.md), [CODEX.md](./CODEX.md),
 
 ## AI And Automation Boundaries
 
-Claude Code (`claude-sonnet-4-6`) is the primary development agent for this
+Claude Code is the primary development agent for this
 repository. Codex handles releases, including cutting tagged releases and
-GitHub Releases, and production stabilization. Jules handles small, bounded
+GitHub Releases, and production stabilization. Antigravity handles small, bounded
 automated maintenance. GitHub Copilot provides development support.
 
-Claude Code has no git access; it validates its work and hands off to Codex
-(or Bradley Potts) to commit. Codex, Copilot, and Jules have commit, push, and
+Claude Code has read-only git access; it validates its work and hands off to Codex
+(or Bradley Potts) to commit. Codex, Copilot, and Antigravity have commit, push, and
 tag authority; Grok has commit and push authority only. Only Codex cuts
 releases, and only when Bradley Potts asks. Publishing to npm remains Bradley
 Potts's sole authority. See [AGENTS.md](AGENTS.md) for the full commit-policy

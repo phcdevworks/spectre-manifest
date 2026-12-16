@@ -11,20 +11,19 @@ For every TODO item Claude Code completes, use this sequence in the same change:
 
 If implementation is incomplete or any required check fails, keep the TODO item open and do not describe the work as shipped.
 
-Primary AI maintainer: **Claude Code** (claude-sonnet-4-6)
+Primary AI maintainer: **Claude Code**
 Human owner: PHCDevworks / Bradley Potts
 
-## Git Access — Denied
+## Git Access — Read-Only
 
-**Claude Code has zero git access in this repo, as part of a companywide
+**Claude Code has read-only git access in this repo, as part of a companywide
 policy.** Claude Code must not run `git commit`, `git push`, `git tag`, or
-any other git command — read-only or mutating — here. This supersedes the
+any other git command that changes the repository, its refs, its configuration, or a remote — here. This supersedes the
 prior commit/push/tag grant described in [AGENTS.md](AGENTS.md). OpenAI
 Codex now executes all git operations for this repo; see
 [AGENTS.md](AGENTS.md) and [CODEX.md](CODEX.md).
 
-When work is ready, Claude Code runs the validation flow below, then stops
-short of any git command and hands off to Codex (or Bradley Potts) with a
+When work is ready, Claude Code runs the validation flow below, then stops short of any mutating git command and hands off to Codex (or Bradley Potts) with a
 summary of files changed and validation performed.
 
 ## Multi-Agent Team
@@ -77,18 +76,26 @@ working step-by-step or debugging a single gate.
 
 ## File Map
 
-| Path                                                            | Purpose                                          |
-| --------------------------------------------------------------- | ------------------------------------------------ |
-| `spectre.manifest.json`                                         | Root manifest — the living architecture contract |
-| `packages/spectre-manifest/src/types.ts`                        | TypeScript types for the manifest                |
-| `packages/spectre-manifest/src/schema.ts`                       | Schema loader (reads the JSON schema file)       |
-| `packages/spectre-manifest/src/validator.ts`                    | Schema + semantic validation logic               |
-| `packages/spectre-manifest/src/cli.ts`                          | CLI entrypoint (`spectre-manifest-validate`)     |
-| `packages/spectre-manifest/src/index.ts`                        | Public API re-exports                            |
-| `packages/spectre-manifest/schema/spectre.manifest.schema.json` | JSON Schema (draft 2020-12)                      |
-| `packages/spectre-manifest/test/validator.test.mjs`             | Validator unit tests                             |
-| `packages/spectre-manifest/test/cli.test.mjs`                   | CLI integration tests                            |
-| `.github/workflows/ci.yml`                                      | CI — runs `pnpm verify` on Node 22.x and 24.x; dependency audit on 24.x |
+| Path                                                            | Purpose                                                                                                            |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `spectre.manifest.json`                                         | Root manifest — the living architecture contract                                                                   |
+| `packages/spectre-manifest/src/types.ts`                        | TypeScript types for the manifest                                                                                  |
+| `packages/spectre-manifest/src/schema.ts`                       | Schema loader (reads the JSON schema file)                                                                         |
+| `packages/spectre-manifest/src/validator.ts`                    | Schema + semantic validation logic                                                                                 |
+| `packages/spectre-manifest/src/checker.ts`                      | Ecosystem check logic (package entry vs. registry)                                                                 |
+| `packages/spectre-manifest/src/differ.ts`                       | Manifest diff logic                                                                                                |
+| `packages/spectre-manifest/src/cli.ts`                          | CLI entrypoint (`spectre-manifest-validate`)                                                                       |
+| `packages/spectre-manifest/src/check-cli.ts`                    | CLI entrypoint (`spectre-manifest-check`)                                                                          |
+| `packages/spectre-manifest/src/diff-cli.ts`                     | CLI entrypoint (`spectre-manifest-diff`)                                                                           |
+| `packages/spectre-manifest/src/index.ts`                        | Public API re-exports                                                                                              |
+| `packages/spectre-manifest/schema/spectre.manifest.schema.json` | JSON Schema (draft 2020-12)                                                                                        |
+| `packages/spectre-manifest/test/validator.test.mjs`             | Validator unit tests                                                                                               |
+| `packages/spectre-manifest/test/checker.test.mjs`               | Checker unit tests                                                                                                 |
+| `packages/spectre-manifest/test/differ.test.mjs`                | Differ unit tests                                                                                                  |
+| `packages/spectre-manifest/test/cli.test.mjs`                   | CLI integration tests                                                                                              |
+| `scripts/`                                                      | Root TypeScript tooling — manifest copy, README version parity, packed-install test, `reconcile`, version proposal |
+| `.github/workflows/ci.yml`                                      | CI — runs `pnpm verify` on Node 22.x and 24.x; dependency audit on 24.x                                            |
+| `.github/workflows/publish.yml`                                 | Manual `Publish to npm` via Trusted Publishing (OIDC)                                                              |
 
 ## Architecture Rules (don't violate these)
 

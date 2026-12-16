@@ -1,0 +1,68 @@
+name: Publish to npm
+
+# Manual by design. Run it from the Actions tab after the release commit and
+# v<version> tag are pushed. Auth is npm Trusted Publishing (OIDC): no npm
+# token is stored. The workspace builds with pnpm; the package publishes with
+# npm, because Trusted Publishing needs npm 11.5.1 or later.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Validate and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      # No dependency cache: a release build installs from the lockfile only.
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24.x
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Install npm for Trusted Publishing
+        run: |
+          npm install -g --prefix "$RUNNER_TEMP/npm" "npm@^11.5.1"
+          echo "$RUNNER_TEMP/npm/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Refuse an unreleased or already-published version
+        run: |
+          name=$(node -p "require('./packages/spectre-manifest/package.json').name")
+          version=$(node -p "require('./packages/spectre-manifest/package.json').version")
+          if ! git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+            echo "::error::Tag v$version does not exist. Cut the release before publishing."
+            exit 1
+          fi
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "::error::$name@$version is already on npm."
+            exit 1
+          fi
+
+      # The full workspace gate; the package has no prepublishOnly of its own.
+      - name: Validate
+        run: pnpm verify
+
+      - name: Publish
+        working-directory: packages/spectre-manifest
+        run: npm publish
