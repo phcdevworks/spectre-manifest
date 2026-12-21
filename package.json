@@ -4,7 +4,7 @@
   "description": "Workspace for the Spectre manifest package and schema tooling.",
   "type": "module",
   "author": "PHCDevworks",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": "^22.13.0 || >=24.0.0"
   },
