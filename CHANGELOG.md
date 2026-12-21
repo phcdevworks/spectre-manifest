@@ -4,8 +4,21 @@ All notable changes to this project will be documented here. The format follows 
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-21
+
+**Release Title:** Registry Sync and Trusted Publishing
+
+Contract change type: additive
+
 ### Added
 
+- Registered 18 subpath exports already published on npm but missing from the
+  central `spectre.manifest.json`: 3 in `spectre-ui` (`./icons`, `./icons/*`,
+  `./patterns`), 7 in `spectre-components` (`./divider`, `./icon`, `./link`,
+  `./pattern`, `./shimmer-text`, `./surface`, `./theme-switch`), and 8 in
+  `spectre-ui-astro` (`SpDivider`, `SpIcon`, `SpLink`, `SpPattern`,
+  `SpShimmerText`, `SpSurface`, `SpThemeScript`, `SpThemeSwitch`).
+  `system.version` is now `1.3.0`; `schemaVersion` remains `0.1`.
 - A manual `Publish to npm` GitHub Actions workflow publishes a tagged release
   through npm Trusted Publishing (OIDC), so no npm token is stored. It refuses
   to publish a version without a `v<version>` tag or one already on npm.
@@ -30,8 +43,15 @@ All notable changes to this project will be documented here. The format follows 
 - CI now verifies on current Node 22 and Node 24 only; the Node 22.13.0 and
   Node 26 jobs were dropped. Supported runtimes (`^22.13.0 || >=24.0.0`) are
   unchanged.
-- Tooling: pnpm 12.29.0, `@types/node` ^26.6.12, and `fast-uri` 3.1.9 in the
-  lockfile. No runtime dependency ranges changed.
+- Tooling: pnpm 12.30.1, TypeScript 7.1.2, `@types/node` ^26.6.12, and
+  `fast-uri` 3.1.9 in the lockfile. No runtime dependency ranges changed.
+- Checker tests read the `spectre-ui` export list from the registry instead of a
+  hardcoded copy.
+
+### Removed
+
+- The unused `@types/node@26.5.0` release-age exception in
+  `pnpm-workspace.yaml`.
 
 ## [2.0.0] - 2026-10-12
 
@@ -119,7 +139,8 @@ Release Title: Phase 0 - Initial Contract Authority Release
 - **CI**: Added `.github/workflows/ci.yml` — runs `pnpm verify` on Node 22 and 24 across push and PR events.
 - **Manifest Coverage**: Added manifest entries for all current Spectre packages across layers 1–7.
 
-[unreleased]: https://github.com/phcdevworks/spectre-manifest/compare/v2.0.0...HEAD
+[unreleased]: https://github.com/phcdevworks/spectre-manifest/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/phcdevworks/spectre-manifest/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/phcdevworks/spectre-manifest/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/phcdevworks/spectre-manifest/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/phcdevworks/spectre-manifest/compare/1.0.0...1.1.0

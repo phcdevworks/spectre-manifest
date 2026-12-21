@@ -26,7 +26,12 @@ async function makeTempPackage(packageJson) {
 test("accepts a registered package with correct dependencies", async () => {
   const dir = await makeTempPackage({
     name: "@phcdevworks/spectre-ui",
-    exports: { ".": "./dist/index.js", "./index.css": "./index.css", "./base.css": "./base.css", "./components.css": "./components.css", "./utilities.css": "./utilities.css" },
+    exports: Object.fromEntries(
+      rootManifest.packages["@phcdevworks/spectre-ui"].exports.map((key) => [
+        key,
+        key === "." ? "./dist/index.js" : key,
+      ]),
+    ),
     dependencies: { "@phcdevworks/spectre-tokens": "^2.0.0" },
   });
   const result = await checkPackageAgainstManifest(rootManifest, dir);

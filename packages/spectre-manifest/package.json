@@ -1,6 +1,6 @@
 {
   "name": "@phcdevworks/spectre-manifest",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "@phcdevworks/spectre-manifest defines the application and module metadata contracts of the Spectre platform. It gives Spectre tooling a consistent way to describe, validate, and integrate applications and their capabilities.",
   "keywords": [
     "phcdevworks",
@@ -61,6 +61,6 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

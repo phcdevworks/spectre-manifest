@@ -4,7 +4,7 @@
   "schemaVersion": "0.1",
   "system": {
     "name": "Spectre",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "manifestVersion": "0.1",
     "summary": "Package-level architecture contract for the Spectre ecosystem.",
     "packageManager": "pnpm",
@@ -60,7 +60,16 @@
       "layer": "foundation",
       "stability": "stable",
       "description": "Layer 2 styling contract between spectre-tokens and downstream adapters or apps.",
-      "exports": [".", "./index.css", "./base.css", "./components.css", "./utilities.css"],
+      "exports": [
+        ".",
+        "./index.css",
+        "./base.css",
+        "./components.css",
+        "./utilities.css",
+        "./icons",
+        "./icons/*",
+        "./patterns"
+      ],
       "dependencies": ["@phcdevworks/spectre-tokens"],
       "consumers": [
         "@phcdevworks/spectre-components",
@@ -139,7 +148,14 @@
         "./skeleton",
         "./quote",
         "./stat",
-        "./section-head"
+        "./section-head",
+        "./icon",
+        "./link",
+        "./divider",
+        "./pattern",
+        "./surface",
+        "./shimmer-text",
+        "./theme-switch"
       ],
       "dependencies": ["@phcdevworks/spectre-tokens", "@phcdevworks/spectre-ui"],
       "consumers": ["@phcdevworks/spectre-base"],
@@ -234,7 +250,15 @@
         "./components/SpText.astro",
         "./components/SpTextarea.astro",
         "./components/SpToast.astro",
-        "./components/SpTooltip.astro"
+        "./components/SpTooltip.astro",
+        "./components/SpIcon.astro",
+        "./components/SpLink.astro",
+        "./components/SpDivider.astro",
+        "./components/SpPattern.astro",
+        "./components/SpSurface.astro",
+        "./components/SpShimmerText.astro",
+        "./components/SpThemeScript.astro",
+        "./components/SpThemeSwitch.astro"
       ],
       "dependencies": ["@phcdevworks/spectre-tokens", "@phcdevworks/spectre-ui"],
       "consumers": [],

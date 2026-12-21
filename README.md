@@ -16,7 +16,7 @@ ecosystem, including packages in `project-design`, to validate their
 | Project team | `project-shell` |
 | Repository role | Spectre M (cross-cutting) manifest schema and contract tooling |
 | Package/artifact | `@phcdevworks/spectre-manifest` |
-| Current version/status | 2.0.0 |
+| Current version/status | 2.1.0 |
 
 ## How It Works Day to Day
 
@@ -258,7 +258,7 @@ Useful scripts:
 - `pnpm test:package` builds and packs the package, installs the tarball into a temporary consumer, and checks public imports, declarations, bundled data, and all three installed CLIs.
 - `pnpm verify` runs the standard workspace verification flow, including README version parity and `test:package`.
 
-Development uses the pinned pnpm 12.29.0 version and Node 26 type definitions
+Development uses the pinned pnpm 12.30.1 version and Node 26 type definitions
 across the workspace. Supported runtime versions are unchanged.
 CI runs on current Node 22 and Node 24. The Node 24 job also runs `pnpm audit --audit-level high` to catch known
 high and critical dependency advisories; this check requires registry access.
